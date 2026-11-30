@@ -1,0 +1,170 @@
+{
+  "query": "*[_id in [\"our-team-page\",\"drafts.our-team-page\"]]",
+  "result": [
+    {
+      "_createdAt": "2026-09-21T10:49:43Z",
+      "_id": "our-team-page",
+      "_rev": "2v4a8oGawpefis1vpCtjOx",
+      "_system": {
+        "base": {
+          "id": "our-team-page",
+          "rev": "Ehxzv57eZ73uJ6e0MHCVbX"
+        }
+      },
+      "_type": "page",
+      "_updatedAt": "2026-11-30T05:10:05Z",
+      "hero": {
+        "heading": {
+          "_type": "sectionHeading",
+          "title": "Meet Our Team"
+        },
+        "image": {
+          "_type": "image",
+          "alt": "SAIS - Abu Dhabi team members standing together",
+          "asset": {
+            "_ref": "image-8b4c1c7a25ceb855a5d1329a2b493c44349ab95b-2226x1124-jpg",
+            "_type": "reference"
+          }
+        },
+        "mobileImage": {
+          "_type": "image",
+          "alt": "SAIS - Abu Dhabi senior leadership team",
+          "asset": {
+            "_ref": "image-8b4c1c7a25ceb855a5d1329a2b493c44349ab95b-2226x1124-jpg",
+            "_type": "reference"
+          }
+        }
+      },
+      "route": "/about-us/our-team",
+      "sections": [
+        {
+          "_key": "leadershipSection",
+          "_type": "cardsSection",
+          "cards": [
+            {
+              "_key": "carole-aboud",
+              "_type": "card",
+              "description": "She holds a master’s degree in Education and a bachelor’s in Chemistry, with over 20 years of experience in education and leadership. She is Principal of Sharjah American International School - Abu Dhabi (SAIS - Abu Dhabi), where she led the school’s ADEK rating improvement from “Acceptable” to “Very Good.” She is committed to innovation, inclusion, and continuous school improvement.",
+              "image": {
+                "_type": "image",
+                "alt": "Ms. Ban Al Duri",
+                "asset": {
+                  "_ref": "image-2be8341901c3a8ac10303e830673d60a32fa7602-992x1368-jpg",
+                  "_type": "reference"
+                }
+              },
+              "label": "20",
+              "subtitle": "School Principal",
+              "title": "Ms. Ban Al Duri"
+            },
+            {
+              "_key": "mona-serhal",
+              "_type": "card",
+              "description": "With fifteen years of experience across UK, Australian, Canadian, and IB curricula, and the past twelve in senior leadership, Mr. Rumball brings a distinctive blend of academic rigor and pedagogical expertise, holding a BA in Criminology and a master’s in Teaching. Mr. Rumball’s practice is grounded in the conviction that personalized learning, data-driven initiatives, and strong relationships are the keys to student success.",
+              "image": {
+                "_type": "image",
+                "alt": "Mr. Tylor Rumball",
+                "asset": {
+                  "_ref": "image-6e5802bf271e9cd76ca9b571fa90c1a86f7e7e3d-992x1368-jpg",
+                  "_type": "reference"
+                }
+              },
+              "label": "15",
+              "subtitle": "Vice Principal",
+              "title": "Mr. Tylor Rumball"
+            },
+            {
+              "_key": "hanna-halabi",
+              "_type": "card",
+              "description": "With over 22 years of experience in education and leadership, she holds a master’s degree in Educational Leadership and Management and has extensive expertise in school improvement, curriculum development, safeguarding, and strategic leadership. She is committed to creating safe, inclusive learning environments that promote academic excellence and support the UAE’s vision for educational success.",
+              "image": {
+                "_type": "image",
+                "alt": "Ms. Djamilla",
+                "asset": {
+                  "_ref": "image-d0ca92496ae2e3ba587b8f652108a2c52507d451-472x708-png",
+                  "_type": "reference"
+                }
+              },
+              "label": "22",
+              "subtitle": "Assistant Vice Principal",
+              "title": "Ms. Jamilla"
+            },
+            {
+              "_key": "nasser-hamad",
+              "_type": "card",
+              "description": "With over 25 years of experience in mathematics education and more than 8 years in school leadership in the UAE, she brings extensive expertise in teaching, educational leadership, and curriculum development. Holding a Ph.D. in Applied Mathematics, a master’s in Applied Mathematics and Educational Leadership, and an MOE School Leadership License, she is committed to inspiring excellence, fostering innovation, and empowering students and educators to achieve their full potential.",
+              "image": {
+                "_type": "image",
+                "alt": "Ms. Nighat",
+                "asset": {
+                  "_ref": "image-25431355bb0e7c0a89cc5fb8c858f27371bc30ee-992x1368-jpg",
+                  "_type": "reference"
+                }
+              },
+              "label": "25",
+              "subtitle": "---",
+              "title": "Ms. Nighat"
+            },
+            {
+              "_key": "fc333b8843c0",
+              "_type": "card",
+              "description": "As a member of the Senior Leadership Team at SAIS, I bring 19 years of experience in the UAE education sector and hold a Master’s degree in Special Educational Needs. Throughout my career, I have been committed to promoting inclusive education, student well-being, and academic success for all learners. I work collaboratively with students, families, educators, and school leaders to develop effective support systems and create learning environments where every student feels valued, supported, and empowered to achieve their full potential.",
+              "image": {
+                "_type": "image",
+                "alt": "Ms. Marwa",
+                "asset": {
+                  "_ref": "image-1b04641b9b9141ec3ffc12fa5d6e1eca1169606f-992x1368-jpg",
+                  "_type": "reference"
+                }
+              },
+              "label": "19",
+              "subtitle": "Head of Inclusion",
+              "title": "Ms. Marwa"
+            }
+          ],
+          "heading": {
+            "_type": "sectionHeading",
+            "description": [
+              {
+                "_key": "leadership-description",
+                "_type": "block",
+                "children": [
+                  {
+                    "_key": "leadership-description-text",
+                    "_type": "span",
+                    "marks": [],
+                    "text": "We are committed to delivering high-quality education across all grade levels. Our Senior Leadership Team (SLT) provides strategic direction and fosters a culture of excellence and innovation."
+                  }
+                ],
+                "markDefs": [],
+                "style": "normal"
+              }
+            ],
+            "eyebrow": "Senior Leadership Team",
+            "title": "Our academic team is a diverse group of passionate educators and experienced leaders."
+          },
+          "slot": "leadershipSection"
+        }
+      ],
+      "seo": {
+        "_type": "seo",
+        "description": "Meet the team at Sharjah American International School - Abu Dhabi.",
+        "image": {
+          "_type": "image",
+          "alt": "SAIS - Abu Dhabi team members standing together",
+          "asset": {
+            "_ref": "image-8b4c1c7a25ceb855a5d1329a2b493c44349ab95b-2226x1124-jpg",
+            "_type": "reference"
+          }
+        },
+        "title": "Our Team | SAIS - Abu Dhabi"
+      },
+      "title": "Our Team"
+    }
+  ],
+  "syncTags": [
+    "s1:uVzY9g",
+    "s1:4WrYeA"
+  ],
+  "ms": 6
+}
