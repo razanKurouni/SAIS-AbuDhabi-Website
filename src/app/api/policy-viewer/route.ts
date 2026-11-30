@@ -40,7 +40,7 @@ export async function GET(request: Request) {
 
     const headers = new Headers({
       "Content-Type": "application/pdf",
-      // Without a name (School Reports covers) the header stays a plain "inline", as before.
+      // Without a name the header stays a plain "inline", as before.
       "Content-Disposition":
         name || disposition === "attachment" ? contentDisposition(disposition, fileName) : "inline",
       "Cache-Control": "public, max-age=3600, s-maxage=3600",

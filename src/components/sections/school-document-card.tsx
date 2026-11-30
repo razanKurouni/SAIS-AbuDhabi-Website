@@ -8,9 +8,9 @@ type SchoolDocumentCardProps = {
   index: number;
   fallbackCover: SanityImage;
   fallbackTitle: string;
-  /* School Reports: the download buttons open the file in a new tab instead of downloading in place. */
+  /* The download buttons open the file in a new tab instead of downloading in place (no page uses this now). */
   openInNewTab?: boolean;
-  /* School Policies: the download buttons save the file straight away under the card's title (as on UAQ and Dubai). */
+  /* School Policies and School Reports: the download buttons save the file straight away under the card's title (as on UAQ and Dubai). */
   downloadUnderTitle?: boolean;
 };
 
