@@ -140,8 +140,15 @@ export function NewsListingSection({
   buttonLabel = "See More",
 }: NewsListingSectionProps) {
   const orderedNews = [...newsPosts.filter((post) => post.featured), ...newsPosts.filter((post) => !post.featured)];
-  const featuredNewsletter = newsletterPosts.find((post) => post.featured) || newsletterPosts[0];
-  const otherNewsletters = newsletterPosts.filter((post) => post !== featuredNewsletter);
+  // Newsletters with a PDF first and the "Coming Soon" ones last, each group in the Studio's order. The featured panel
+  // takes the newsletter ticked "Featured Post" in the Studio (if it has its PDF), otherwise the first one.
+  const orderedNewsletters = [
+    ...newsletterPosts.filter((post) => !isComingSoonNewsletter(post)),
+    ...newsletterPosts.filter((post) => isComingSoonNewsletter(post)),
+  ];
+  const featuredNewsletter =
+    orderedNewsletters.find((post) => post.featured && !isComingSoonNewsletter(post)) || orderedNewsletters[0];
+  const otherNewsletters = orderedNewsletters.filter((post) => post !== featuredNewsletter);
 
   return (
     <div className="news-listing">
