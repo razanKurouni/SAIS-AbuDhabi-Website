@@ -68,6 +68,49 @@ function fitLogo(ratio: number, box: LogoBox) {
   return { width: Math.round(width), height: Math.round(height) };
 }
 
+/* The family in a card titled "<logo> – <family>", such as "SAT – College Board". */
+function familyOf(name?: string) {
+  const match = name?.match(/\s[–—]\s(.+)$/);
+  return match ? match[1].trim().toLowerCase() : undefined;
+}
+
+/*
+ * Logos of one family are drawn at one width (Website Review, 30 Nov 2026).
+ * The SAT and AP logos are the same College Board artwork with a taller or a
+ * shorter top band, so at equal area the AP one came out wider, and its
+ * lettering larger than SAT's. Each family member takes the family's average
+ * width, so the lettering they share is one size and the family takes the
+ * same room in the row as before; each height follows its own logo.
+ */
+function fitLogos(logos: LogoItem[], box: LogoBox) {
+  const ratios = logos.map((logo) => (logo.image?.url ? aspectRatio(logo.image) : 0));
+  const fits = ratios.map((ratio) => (ratio ? fitLogo(ratio, box) : undefined));
+  const families = new Map<string, number[]>();
+
+  logos.forEach((logo, index) => {
+    const family = familyOf(logo.name);
+
+    if (family && ratios[index]) {
+      families.set(family, [...(families.get(family) ?? []), index]);
+    }
+  });
+
+  families.forEach((members) => {
+    if (members.length < 2) {
+      return;
+    }
+
+    const average = members.reduce((sum, index) => sum + (fits[index]?.width ?? 0), 0) / members.length;
+    const width = Math.min(average, box.maxWidth, ...members.map((index) => box.maxHeight * ratios[index]));
+
+    members.forEach((index) => {
+      fits[index] = { width: Math.round(width), height: Math.round(width / ratios[index]) };
+    });
+  });
+
+  return fits;
+}
+
 export function AccreditationsLogoRail({ logos = [] }: AccreditationsLogoRailProps) {
   const { ref, isInViewport: isNear } = useInViewport<HTMLDivElement>({
     rootMargin: LOAD_MARGIN,
@@ -86,17 +129,17 @@ export function AccreditationsLogoRail({ logos = [] }: AccreditationsLogoRailPro
 
   /* Each logo's box is fixed before its file loads, so the copy group is
      always exactly as wide as the first and the loop wraps without a jump. */
-  const sizedLogos = logos.map((logo) => {
+  const desktopFits = fitLogos(logos, DESKTOP_BOX);
+  const phoneFits = fitLogos(logos, PHONE_BOX);
+  const sizedLogos = logos.map((logo, index) => {
     const image = logo.image;
     const src = image?.url;
+    const desktop = desktopFits[index];
+    const phone = phoneFits[index];
 
-    if (!image || !src) {
+    if (!image || !src || !desktop || !phone) {
       return { logo };
     }
-
-    const ratio = aspectRatio(image);
-    const desktop = fitLogo(ratio, DESKTOP_BOX);
-    const phone = fitLogo(ratio, PHONE_BOX);
 
     return {
       logo,
