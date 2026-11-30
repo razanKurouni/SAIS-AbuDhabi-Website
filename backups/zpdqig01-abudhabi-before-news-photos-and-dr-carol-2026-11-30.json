@@ -1,0 +1,324 @@
+[
+  {
+    "_createdAt": "2026-11-25T11:28:36Z",
+    "_id": "news-post-art-professional-development",
+    "_rev": "MLu5IyTd6qRGx2icc422O9",
+    "_type": "newsPost",
+    "_updatedAt": "2026-11-25T15:01:45Z",
+    "body": [
+      {
+        "_key": "news-post-art-professional-development-0",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "news-post-art-professional-development-0-s",
+            "_type": "span",
+            "marks": [],
+            "text": "An engaging Art Professional Development session with our KG and Elementary staff, exploring creative techniques, hands-on learning, and innovative ways to bring art into the classroom. Together, we learn, create, and inspire young minds!"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "category": "news",
+    "excerpt": "An engaging Art Professional Development session with our KG and Elementary staff, exploring creative techniques, hands-on learning, and innovative ways to bring art into the classroom.",
+    "featured": false,
+    "image": {
+      "_type": "image",
+      "alt": "SAIS - Abu Dhabi KG and Elementary teachers in an Art Professional Development session",
+      "asset": {
+        "_ref": "image-46eb8cc0f79fa432c6c0ad9bb6c32cc608c23982-672x896-jpg",
+        "_type": "reference"
+      },
+      "crop": {
+        "_type": "sanity.imageCrop",
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+      },
+      "hotspot": {
+        "_type": "sanity.imageHotspot",
+        "height": 0.26,
+        "width": 0.16,
+        "x": 0.79,
+        "y": 0.4
+      }
+    },
+    "publishedAt": "2026-11-25T08:04:00.000Z",
+    "seo": {
+      "_type": "seo",
+      "description": "An engaging Art Professional Development session with our KG and Elementary staff, exploring creative techniques, hands-on learning, and innovative ways to bring art into the classroom.",
+      "title": "Inspiring Creativity, Empowering Educators! | SAIS - Abu Dhabi"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "inspiring-creativity-empowering-educators"
+    },
+    "title": "Inspiring Creativity, Empowering Educators!"
+  },
+  {
+    "_createdAt": "2026-11-25T11:28:36Z",
+    "_id": "news-post-kg-national-identity-2026",
+    "_rev": "cCIYuCP1FtCU1dZ6M8sXf7",
+    "_type": "newsPost",
+    "_updatedAt": "2026-11-25T11:28:36Z",
+    "body": [
+      {
+        "_key": "news-post-kg-national-identity-2026-0",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "news-post-kg-national-identity-2026-0-s",
+            "_type": "span",
+            "marks": [],
+            "text": "At Sharjah American International School, we take great pride in fostering a strong sense of national identity among our students. We encourage them to develop their creativity and bring their ideas to life through innovative projects that celebrate and promote the UAE’s rich heritage. These beautiful creations are proudly displayed throughout our school corridors and walls, serving as a constant reminder of our students’ creativity, building their self-confidence, and strengthening their sense of belonging and pride in their national identity."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "news-post-kg-national-identity-2026-1",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "news-post-kg-national-identity-2026-1-s",
+            "_type": "span",
+            "marks": [],
+            "text": "During this year’s KG National Identity Celebration, our young learners amazed us with their wonderful national projects, traditional Emirati attire, folk dances, and delicious local dishes, showcasing their love and appreciation for their country and its traditions."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "news-post-kg-national-identity-2026-2",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "news-post-kg-national-identity-2026-2-s",
+            "_type": "span",
+            "marks": [],
+            "text": "This annual celebration is a cherished tradition at our school, bringing our little ones together to nurture the spirit of unity, instill the values of the Union, and inspire a lifelong love for the UAE in their hearts."
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      },
+      {
+        "_key": "news-post-kg-national-identity-2026-3",
+        "_type": "block",
+        "children": [
+          {
+            "_key": "news-post-kg-national-identity-2026-3-s",
+            "_type": "span",
+            "marks": [],
+            "text": "We are incredibly proud of our young learners and their beautiful expressions of national pride!"
+          }
+        ],
+        "markDefs": [],
+        "style": "normal"
+      }
+    ],
+    "category": "news",
+    "excerpt": "At Sharjah American International School, we take great pride in fostering a strong sense of national identity among our students.",
+    "featured": false,
+    "image": {
+      "_type": "image",
+      "alt": "SAIS - Abu Dhabi KG student in traditional Emirati attire holding a UAE project at the National Identity Celebration",
+      "asset": {
+        "_ref": "image-7668c5e7976866deb50f5a17bcc524cb745dc74c-1248x832-jpg",
+        "_type": "reference"
+      }
+    },
+    "publishedAt": "2026-11-25T08:05:00.000Z",
+    "seo": {
+      "_type": "seo",
+      "description": "At Sharjah American International School, we take great pride in fostering a strong sense of national identity among our students.",
+      "title": "KG National Identity Celebration | SAIS - Abu Dhabi"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "kg-national-identity-celebration"
+    },
+    "title": "KG National Identity Celebration"
+  },
+  {
+    "_createdAt": "2026-09-21T10:49:43Z",
+    "_id": "our-team-page",
+    "_rev": "2v4a8oGawpefis1vpDSHFz",
+    "_system": {
+      "base": {
+        "id": "our-team-page",
+        "rev": "KuKwao4kExolzwDvB0ny7t"
+      }
+    },
+    "_type": "page",
+    "_updatedAt": "2026-11-30T06:34:00Z",
+    "hero": {
+      "heading": {
+        "_type": "sectionHeading",
+        "title": "Meet Our Team"
+      },
+      "image": {
+        "_type": "image",
+        "alt": "SAIS - Abu Dhabi campus building",
+        "asset": {
+          "_ref": "image-8b4c1c7a25ceb855a5d1329a2b493c44349ab95b-2226x1124-jpg",
+          "_type": "reference"
+        }
+      },
+      "mobileImage": {
+        "_type": "image",
+        "alt": "SAIS - Abu Dhabi campus building",
+        "asset": {
+          "_ref": "image-8b4c1c7a25ceb855a5d1329a2b493c44349ab95b-2226x1124-jpg",
+          "_type": "reference"
+        }
+      }
+    },
+    "route": "/about-us/our-team",
+    "sections": [
+      {
+        "_key": "leadershipSection",
+        "_type": "cardsSection",
+        "cards": [
+          {
+            "_key": "carole-aboud",
+            "_type": "card",
+            "description": "She holds a master’s degree in Education and a bachelor’s in Chemistry, with over 20 years of experience in education and leadership. She is Principal of Sharjah American International School - Abu Dhabi (SAIS - Abu Dhabi), where she led the school’s ADEK rating improvement from “Acceptable” to “Very Good.” She is committed to innovation, inclusion, and continuous school improvement.",
+            "image": {
+              "_type": "image",
+              "alt": "Ms. Ban Al Duri",
+              "asset": {
+                "_ref": "image-2be8341901c3a8ac10303e830673d60a32fa7602-992x1368-jpg",
+                "_type": "reference"
+              }
+            },
+            "label": "20",
+            "subtitle": "School Principal",
+            "title": "Ms. Ban Al Duri"
+          },
+          {
+            "_key": "mona-serhal",
+            "_type": "card",
+            "description": "With fifteen years of experience across UK, Australian, Canadian, and IB curricula, and the past twelve in senior leadership, Mr. Rumball brings a distinctive blend of academic rigor and pedagogical expertise, holding a BA in Criminology and a master’s in Teaching. Mr. Rumball’s practice is grounded in the conviction that personalized learning, data-driven initiatives, and strong relationships are the keys to student success.",
+            "image": {
+              "_type": "image",
+              "alt": "Mr. Tylor Rumball",
+              "asset": {
+                "_ref": "image-6e5802bf271e9cd76ca9b571fa90c1a86f7e7e3d-992x1368-jpg",
+                "_type": "reference"
+              }
+            },
+            "label": "15",
+            "subtitle": "Vice Principal",
+            "title": "Mr. Tylor Rumball"
+          },
+          {
+            "_key": "hanna-halabi",
+            "_type": "card",
+            "description": "With over 22 years of experience in education and leadership, she holds a master’s degree in Educational Leadership and Management and has extensive expertise in school improvement, curriculum development, safeguarding, and strategic leadership. She is committed to creating safe, inclusive learning environments that promote academic excellence and support the UAE’s vision for educational success.",
+            "image": {
+              "_type": "image",
+              "alt": "Ms. Jamilla",
+              "asset": {
+                "_ref": "image-6c21702e12bdb6359020ceebd977cc95ced4e31d-1049x1499-png",
+                "_type": "reference"
+              }
+            },
+            "label": "22",
+            "subtitle": "Assistant Vice Principal",
+            "title": "Ms. Jamilla"
+          },
+          {
+            "_key": "nasser-hamad",
+            "_type": "card",
+            "description": "With over 25 years of experience in mathematics education and more than 8 years in school leadership in the UAE, she brings extensive expertise in teaching, educational leadership, and curriculum development. Holding a Ph.D. in Applied Mathematics, a master’s in Applied Mathematics and Educational Leadership, and an MOE School Leadership License, she is committed to inspiring excellence, fostering innovation, and empowering students and educators to achieve their full potential.",
+            "image": {
+              "_type": "image",
+              "alt": "Ms. Nighat",
+              "asset": {
+                "_ref": "image-25431355bb0e7c0a89cc5fb8c858f27371bc30ee-992x1368-jpg",
+                "_type": "reference"
+              }
+            },
+            "label": "25",
+            "subtitle": "---",
+            "title": "Ms. Nighat"
+          },
+          {
+            "_key": "fc333b8843c0",
+            "_type": "card",
+            "description": "As a member of the Senior Leadership Team at SAIS, I bring 19 years of experience in the UAE education sector and hold a Master’s degree in Special Educational Needs. Throughout my career, I have been committed to promoting inclusive education, student well-being, and academic success for all learners. I work collaboratively with students, families, educators, and school leaders to develop effective support systems and create learning environments where every student feels valued, supported, and empowered to achieve their full potential.",
+            "image": {
+              "_type": "image",
+              "alt": "Ms. Marwa",
+              "asset": {
+                "_ref": "image-1b04641b9b9141ec3ffc12fa5d6e1eca1169606f-992x1368-jpg",
+                "_type": "reference"
+              }
+            },
+            "label": "19",
+            "subtitle": "Head of Inclusion",
+            "title": "Ms. Marwa"
+          },
+          {
+            "_key": "ms-carol-literacy-lead",
+            "_type": "card",
+            "description": "Dr. Carol Ann Tonn joins SAIS with over 15 years of experience in Education. She has worked in schools in Shanghai, Texas, and Nigeria. Dr. Carol Ann holds double doctorates in Education — Educational Leadership and Curriculum Design. Her dissertation focused on ELL Learners and she is excited to be our new Literacy Lead.",
+            "image": {
+              "_type": "image",
+              "alt": "Ms. Carol",
+              "asset": {
+                "_ref": "image-2310ceb786cada1fb745717467c670f3c7ee7f76-1049x1500-png",
+                "_type": "reference"
+              }
+            },
+            "label": "15",
+            "subtitle": "Literacy Lead",
+            "title": "Ms. Carol"
+          }
+        ],
+        "heading": {
+          "_type": "sectionHeading",
+          "description": [
+            {
+              "_key": "leadership-description",
+              "_type": "block",
+              "children": [
+                {
+                  "_key": "leadership-description-text",
+                  "_type": "span",
+                  "marks": [],
+                  "text": "We are committed to delivering high-quality education across all grade levels. Our Senior Leadership Team (SLT) provides strategic direction and fosters a culture of excellence and innovation."
+                }
+              ],
+              "markDefs": [],
+              "style": "normal"
+            }
+          ],
+          "eyebrow": "Senior Leadership Team",
+          "title": "Our academic team is a diverse group of passionate educators and experienced leaders."
+        },
+        "slot": "leadershipSection"
+      }
+    ],
+    "seo": {
+      "_type": "seo",
+      "description": "Meet the team at Sharjah American International School - Abu Dhabi.",
+      "image": {
+        "_type": "image",
+        "alt": "SAIS - Abu Dhabi team members standing together",
+        "asset": {
+          "_ref": "image-8b4c1c7a25ceb855a5d1329a2b493c44349ab95b-2226x1124-jpg",
+          "_type": "reference"
+        }
+      },
+      "title": "Our Team | SAIS - Abu Dhabi"
+    },
+    "title": "Our Team"
+  }
+]
