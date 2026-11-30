@@ -20,6 +20,18 @@ export const newsPictureProjection = `{
   "hotspot": coalesce(hotspot, image.hotspot){x, y}
 }`;
 
+/**
+ * A card picture, with the point marked with the Studio's crop tool (null when none): the Student
+ * Achievements cards reuse news photos together with the point their post marked.
+ */
+export const cardPictureProjection = `{
+  alt,
+  "url": asset->url,
+  "width": asset->metadata.dimensions.width,
+  "height": asset->metadata.dimensions.height,
+  "hotspot": hotspot{x, y}
+}`;
+
 /** A picture that may have a `mobileImage` sibling field. */
 export const responsivePictureProjection = `{
   alt,
@@ -71,7 +83,7 @@ export const cardProjection = `{
   label,
   description,
   body,
-  image ${pictureProjection},
+  image ${cardPictureProjection},
   icon ${pictureProjection},
   iconType,
   cta ${ctaProjection},

@@ -346,6 +346,10 @@ export const INNER_NAVIGATION: Record<string, InnerNavigation> = {
         "href": "/student-life"
       },
       {
+        "label": "Student Achievements",
+        "href": "/student-achievements"
+      },
+      {
         "label": "Student Programs",
         "href": "/student-programs"
       },
@@ -362,11 +366,42 @@ export const INNER_NAVIGATION: Record<string, InnerNavigation> = {
     "topLineColor": "#ffffff",
     "ariaLabel": "Student Life page navigation"
   },
+  "student-achievements-page": {
+    "items": [
+      {
+        "label": "Student Life",
+        "href": "/student-life"
+      },
+      {
+        "label": "Student Achievements",
+        "href": "/student-achievements"
+      },
+      {
+        "label": "Student Programs",
+        "href": "/student-programs"
+      },
+      {
+        "label": "Extracurricular Activities",
+        "href": "/extra-curricular-activities"
+      }
+    ],
+    "activeHref": "/student-achievements",
+    "activeColor": "#216B97",
+    "inactiveColor": "#d97252",
+    "textColor": "#ffffff",
+    "dividerColor": "#ffffff",
+    "topLineColor": "#ffffff",
+    "ariaLabel": "Student life sections"
+  },
   "student-life-page": {
     "items": [
       {
         "label": "Student Life",
         "href": "/student-life"
+      },
+      {
+        "label": "Student Achievements",
+        "href": "/student-achievements"
       },
       {
         "label": "Student Programs",
@@ -390,6 +425,10 @@ export const INNER_NAVIGATION: Record<string, InnerNavigation> = {
       {
         "label": "Student Life",
         "href": "/student-life"
+      },
+      {
+        "label": "Student Achievements",
+        "href": "/student-achievements"
       },
       {
         "label": "Student Programs",

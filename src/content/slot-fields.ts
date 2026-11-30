@@ -1798,6 +1798,34 @@ export const SLOT_FIELDS: Record<string, SlotFieldLevels> = {
     "cardEntry": [],
     "entry": []
   },
+  "student-achievements-page/achievements": {
+    "section": [
+      "cards"
+    ],
+    "heading": [],
+    "card": [
+      "cta",
+      "description",
+      "image",
+      "label",
+      "title"
+    ],
+    "cardEntry": [],
+    "entry": []
+  },
+  "student-achievements-page/excellenceIntro": {
+    "section": [
+      "heading",
+      "image"
+    ],
+    "heading": [
+      "description",
+      "title"
+    ],
+    "card": [],
+    "cardEntry": [],
+    "entry": []
+  },
   "student-life-page/beyondClassroomIntro": {
     "section": [
       "heading"
@@ -2284,6 +2312,16 @@ export const HERO_FIELDS: Record<string, { hero: string[]; heading: string[] }> 
     ]
   },
   "school-supplies-uniform-page": {
+    "hero": [
+      "heading",
+      "image",
+      "mobileImage"
+    ],
+    "heading": [
+      "title"
+    ]
+  },
+  "student-achievements-page": {
     "hero": [
       "heading",
       "image",

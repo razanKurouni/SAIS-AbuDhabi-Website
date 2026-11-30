@@ -23,7 +23,10 @@ export type SanityImage = {
   mobileAlt?: string;
   width?: number;
   height?: number;
-  /** News photos only: the point marked with the Studio's crop tool, as fractions of the width and height. */
+  /**
+   * News photos, and card photos reused from a news post: the point marked with the Studio's crop tool, as
+   * fractions of the width and height.
+   */
   hotspot?: { x?: number; y?: number } | null;
 };
 
@@ -620,6 +623,25 @@ export type StudentLifePageData = {
     textColor?: string;
   };
   lifeFeature?: AcademicsKindergartenFeatureSection;
+};
+
+/** One achievement on the Student Achievements page: a summary of a news post that links to it. */
+export type StudentAchievement = {
+  _key?: string;
+  title: string;
+  /** Shown as written, for example "25 November 2026". */
+  date?: string;
+  summary?: string;
+  image?: SanityImage;
+  cta?: Cta;
+};
+
+export type StudentAchievementsPageData = {
+  seo?: Seo;
+  hero?: PageHeroContent;
+  innerNavigation?: InnerNavigation;
+  excellenceIntro?: ImageTextSection;
+  achievements?: StudentAchievement[];
 };
 
 export type StudentProgramsPageData = {

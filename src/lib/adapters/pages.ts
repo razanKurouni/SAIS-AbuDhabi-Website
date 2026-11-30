@@ -32,6 +32,7 @@ import type {
   SchoolPoliciesPageData,
   SchoolReportsPageData,
   SiteSettings,
+  StudentAchievementsPageData,
   StudentLifePageData,
   StudentProgramsPageData,
   StudentStaffWellbeingPageData,
@@ -40,6 +41,7 @@ import { INNER_NAVIGATION } from "@/design/inner-navigation";
 import { REGISTER_INTEREST_FORM_ARIA_LABEL, REGISTER_INTEREST_FORM_FIELDS } from "@/design/forms";
 import { specIdFromDocumentId } from "@/content/page-spec";
 import {
+  achievementCards,
   branchCards,
   bySlot,
   calendarTerms,
@@ -423,6 +425,15 @@ export function adaptStudentLife(page: CmsPage): StudentLifePageData {
     ...base(page),
     beyondClassroomIntro: textSection(s.get("beyondClassroomIntro")),
     lifeFeature: imageText(s.get("lifeFeature")),
+  };
+}
+
+export function adaptStudentAchievements(page: CmsPage): StudentAchievementsPageData {
+  const s = bySlot(page);
+  return {
+    ...base(page),
+    excellenceIntro: imageText(s.get("excellenceIntro")),
+    achievements: s.has("achievements") ? achievementCards(s.get("achievements")) : undefined,
   };
 }
 

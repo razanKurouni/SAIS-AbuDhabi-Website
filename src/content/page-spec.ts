@@ -353,6 +353,13 @@ export const PAGE_SPECS: PageSpec[] = [
     ],
   },
   {
+    id: "student-achievements-page",
+    route: "/student-achievements",
+    title: "Student Achievements",
+    group: "Student Life",
+    slots: [it("excellenceIntro", "Introduction"), cards("achievements", "Achievements")],
+  },
+  {
     id: "student-programs-page",
     route: "/student-programs",
     title: "Student Programs",

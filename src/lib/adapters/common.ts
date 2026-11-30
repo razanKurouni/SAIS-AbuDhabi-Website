@@ -41,6 +41,7 @@ import type {
   SchoolPolicyDocument,
   SectionHeading,
   StatementCard,
+  StudentAchievement,
   ValuesSlide,
   WhyDubaiItem,
 } from "@/types/sanity";
@@ -154,6 +155,23 @@ export function featureCards(section?: CmsSection | null): FeatureCard[] {
     image: image(card.image),
     cta: card.cta,
   }));
+}
+
+/**
+ * Student Achievements: each card is one achievement (title, date in `label`, summary in `description`,
+ * the news photo and a link to the post). Cards with no words and no photo are skipped.
+ */
+export function achievementCards(section?: CmsSection | null): StudentAchievement[] {
+  return cards(section)
+    .filter((card) => card.title?.trim() || card.description?.trim() || card.image?.url)
+    .map((card) => ({
+      _key: card._key,
+      title: card.title?.trim() || "",
+      date: card.label?.trim() || undefined,
+      summary: card.description?.trim() || undefined,
+      image: image(card.image),
+      cta: card.cta?.href ? cleanCtas([card.cta])?.[0] : undefined,
+    }));
 }
 
 export function members(section?: CmsSection | null): BoardGovernorMember[] {

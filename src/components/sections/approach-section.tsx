@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { RichText } from "@/components/ui/rich-text";
@@ -21,6 +22,8 @@ type ApproachSectionBaseProps = {
   /** Render the title inside the text panel instead of keeping it for screen readers only. */
   visibleTitle?: boolean;
   naturalImage?: boolean;
+  /** Extra inline style for the photo, for example the object-position of a marked focal point. */
+  imageStyle?: CSSProperties;
 };
 
 function ArrowBadge() {
@@ -45,6 +48,7 @@ export function ApproachSectionBase({
   showTitle = true,
   visibleTitle = false,
   naturalImage = false,
+  imageStyle,
 }: ApproachSectionBaseProps) {
   const hasRichText = Boolean(content?.length);
   const copyItems = [lead, ...(hasRichText ? [] : paragraphs)].filter(Boolean);
@@ -78,6 +82,7 @@ export function ApproachSectionBase({
                 sizes={imageSizes}
                 quality={82}
                 className="approach-section__image"
+                style={imageStyle}
               />
             ) : (
               <Image
@@ -87,6 +92,7 @@ export function ApproachSectionBase({
                 sizes={imageSizes}
                 quality={82}
                 className="approach-section__image"
+                style={imageStyle}
               />
             )}
           </Reveal>

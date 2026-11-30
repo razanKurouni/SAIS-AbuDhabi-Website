@@ -18,6 +18,8 @@ type EditorialSplitSectionProps = {
   preserveRichText?: boolean;
   /** Renders the section's buttons under the copy. */
   showCtas?: boolean;
+  /** Extra inline style for the photo, for example the object-position of a marked focal point. */
+  imageStyle?: CSSProperties;
 };
 
 type EditorialSplitStyle = CSSProperties & {
@@ -38,6 +40,7 @@ export function EditorialSplitSection({
   showTitle = false,
   preserveRichText = false,
   showCtas = false,
+  imageStyle,
 }: EditorialSplitSectionProps) {
   const image = section?.image || fallbackImage;
   const bodyBlocks = section?.heading?.description?.length
@@ -80,6 +83,7 @@ export function EditorialSplitSection({
                 sizes={imageSizes}
                 quality={84}
                 className="editorial-split-section__image"
+                style={imageStyle}
               />
             </div>
           ) : null}

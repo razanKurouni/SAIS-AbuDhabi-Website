@@ -36,6 +36,7 @@ import type {
   SchoolPoliciesPageData,
   SchoolReportsPageData,
   SiteSettings,
+  StudentAchievementsPageData,
   StudentLifePageData,
   StudentProgramsPageData,
   StudentStaffWellbeingPageData,
@@ -185,6 +186,8 @@ export const getSchoolPoliciesPage = (): Promise<SchoolPoliciesPageData | null> 
   adaptedPage("school-policies-page", adapt.adaptSchoolPolicies);
 
 export const getStudentLifePage = (): Promise<StudentLifePageData | null> => adaptedPage("student-life-page", adapt.adaptStudentLife);
+export const getStudentAchievementsPage = (): Promise<StudentAchievementsPageData | null> =>
+  adaptedPage("student-achievements-page", adapt.adaptStudentAchievements);
 export const getStudentProgramsPage = (): Promise<StudentProgramsPageData | null> =>
   adaptedPage("student-programs-page", adapt.adaptStudentPrograms);
 export const getExtraCurricularActivitiesPage = (): Promise<ExtraCurricularActivitiesPageData | null> =>

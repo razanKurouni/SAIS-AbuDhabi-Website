@@ -15501,6 +15501,110 @@ a.school-policy-card__cover:hover {
   padding-top: 62px;
 }
 
+/*
+ * Student Achievements: the Sharjah Achievements page's layout. Each achievement
+ * alternates between the blue highlights band (photo left, copy right, the
+ * approach panel mirrored) and the grey community section (photo right). The
+ * band carries the 62px the intro and community sections use, with no margin
+ * opening a white strip under it, and the tour intro opens on 62px too.
+ */
+.student-achievements-page__main .approach-section__panel {
+  width: 55vw !important;
+}
+
+.student-achievements-page .achievements-highlights .approach-section__panel {
+  inset: 0 0 0 auto;
+  justify-content: flex-end;
+}
+
+.student-achievements-page .achievements-highlights .approach-section__shape {
+  transform: scaleX(-1);
+}
+
+.student-achievements-page .achievements-highlights.approach-section {
+  margin-bottom: 0;
+  padding-top: 62px;
+  padding-bottom: 62px;
+  background: #216b97;
+}
+
+.student-achievements-page .tour-intro {
+  padding-top: 62px;
+}
+
+.student-achievements-page .achievements-highlights .approach-section__image {
+  width: 60% !important;
+  left: 0 !important;
+  right: auto !important;
+  margin-left: 0;
+}
+
+.student-achievements-page .achievements-highlights .approach-section__shape-fill {
+  fill: #216b97;
+}
+
+.student-achievements-page .achievements-highlights .approach-section__shape-accent {
+  stroke: #00a5b2;
+}
+
+.student-achievements-page .achievements-highlights .approach-section__content {
+  width: min(725px, 65%);
+  margin-left: 0;
+  margin-right: 12%;
+}
+
+.student-achievements-page .achievements-intro .editorial-split-section__title {
+  white-space: pre-line;
+}
+
+/* The Read More button is a white pill; on the grey section it takes the blue outline of the site's other white buttons. */
+.student-achievements-page .achievements-community .cta-link--primary {
+  border: 1px solid var(--sais-primary);
+}
+
+/*
+ * On tablets the band's panel keeps its 650px minimum, so it covers most of a
+ * 60% photo and hid the student in it (at 820px only the sky around Reem showed).
+ * Here the photo fills only the part left of the panel, plus the strip under
+ * the wave, so the person in it stays in view.
+ */
+@media (min-width: 768px) and (max-width: 1120px) {
+  .student-achievements-page .achievements-highlights .approach-section__image {
+    width: calc(100% - 570px) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .student-achievements-page .achievements-highlights .approach-section__image {
+    width: 100% !important;
+  }
+
+  .student-achievements-page .achievements-highlights.approach-section {
+    padding-top: 0;
+    padding-bottom: 40px;
+  }
+
+  .student-achievements-page .achievements-highlights.approach-section--home .approach-section__curve-mask {
+    fill: var(--sais-primary);
+  }
+
+  .student-achievements-page .achievements-highlights .approach-section__panel {
+    justify-content: start;
+  }
+
+  .student-achievements-page .achievements-highlights .approach-section__content {
+    width: 100% !important;
+    margin-right: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .student-achievements-page__main .approach-section__panel {
+    width: 100% !important;
+  }
+}
+
 
 
 
@@ -16793,6 +16897,28 @@ a.school-policy-card__cover:hover {
   }
 
   .student-programs-page .editorial-split-section__title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.24;
+  }
+}
+
+/*
+ * Student Achievements on phones, as the Sharjah Achievements page: one 50px
+ * rhythm between sections and the section titles at the size the other
+ * section titles use. This page only.
+ */
+@media (max-width: 767px) {
+  .student-achievements-page #achievements-intro.editorial-split-section {
+    padding-top: 48px;
+    padding-bottom: 44px;
+  }
+
+  .student-achievements-page .tour-intro {
+    padding-top: 48px;
+  }
+
+  .student-achievements-page .editorial-split-section__title {
     font-size: 1.4rem;
     font-weight: 600;
     line-height: 1.24;

@@ -1045,6 +1045,22 @@ export const PAGE_DESIGN: Record<string, DesignOverlay> = {
       "waveColor": "#d97252"
     }
   },
+  "student-achievements-page": {
+    "excellenceIntro": {
+      "backgroundColor": "#ffffff",
+      "imagePosition": "right",
+      "textColor": "#666B70",
+      "titleColor": "#216B97"
+    },
+    "hero": {
+      "imagePosition": "center",
+      "imageWidth": "58%",
+      "panelColor": "#707070",
+      "textColor": "#ffffff",
+      "topLineColor": "#216B97",
+      "waveColor": "#d97252"
+    }
+  },
   "student-life-page": {
     "beyondClassroomIntro": {
       "accentColor": "#00A5B2",

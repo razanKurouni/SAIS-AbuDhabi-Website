@@ -437,6 +437,7 @@ function buildMenuSections(links: LinkField[]): MenuSection[] {
       href: "/student-life",
       items: [
         { label: "Student Life", href: "/student-life" },
+        { label: "Student Achievements", href: "/student-achievements" },
         { label: "Student Programs", href: "/student-programs" },
         { label: "Extracurricular Activities", href: "/extra-curricular-activities" },
       ],
