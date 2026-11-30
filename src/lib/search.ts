@@ -92,6 +92,8 @@ function buildEntries(documents: Array<Record<string, unknown>>): IndexEntry[] {
     if (type === "newsPost") {
       const slug = (document.slug as { current?: string } | undefined)?.current;
       if (!slug) continue;
+      // A newsletter without its PDF has no page yet ("Coming Soon" on News & Events), so it is not a search result.
+      if (document.category === "newsletter" && !(document.file as { asset?: unknown } | undefined)?.asset) continue;
       const parts: string[] = [];
       collectText(document, parts);
       const title = String(document.title ?? "").trim() || "News";

@@ -68,6 +68,15 @@ export const newsPost = {
         },
       ],
     },
+    {
+      // As on Dubai: the newsletter's PDF, opened from the "Read the Newsletter" button on its page.
+      name: "file",
+      title: "PDF",
+      type: "file",
+      options: { accept: "application/pdf" },
+      description:
+        "The newsletter's PDF. A Newsletter without a PDF shows on the News & Events page as \"Coming Soon\" (its cover and title, with a Coming Soon label instead of the button, and no page of its own). Upload the PDF and the card links to the newsletter's page, where a \"Read the Newsletter\" button opens it.",
+    },
     { name: "seo", title: "SEO", type: "seo" },
   ],
   orderings: [
@@ -78,6 +87,12 @@ export const newsPost = {
     },
   ],
   preview: {
-    select: { title: "title", subtitle: "category", media: "image" },
+    select: { title: "title", subtitle: "category", media: "image", pdf: "file.asset" },
+    // A newsletter without its PDF is listed as "newsletter · Coming Soon", as the site shows it.
+    prepare: ({ title, subtitle, media, pdf }) => ({
+      title,
+      subtitle: subtitle === "newsletter" && !pdf ? "newsletter · Coming Soon" : subtitle,
+      media,
+    }),
   },
 };

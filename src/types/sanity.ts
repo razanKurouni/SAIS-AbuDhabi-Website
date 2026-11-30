@@ -422,6 +422,8 @@ export type NewsPost = {
   body?: PortableTextBlock[];
   /** Extra photos shown under the article text. */
   gallery?: SanityImage[];
+  /** A newsletter's PDF; a newsletter without one is shown as "Coming Soon". */
+  file?: CmsFile | null;
   seo?: Seo;
 };
 

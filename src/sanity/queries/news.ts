@@ -1,4 +1,4 @@
-import { newsPictureProjection } from "./projections";
+import { fileProjection, newsPictureProjection } from "./projections";
 
 export const newsPostsQuery = `*[_type == "newsPost"] | order(featured desc, publishedAt desc) {
   _id,
@@ -8,7 +8,8 @@ export const newsPostsQuery = `*[_type == "newsPost"] | order(featured desc, pub
   featured,
   publishedAt,
   excerpt,
-  image ${newsPictureProjection}
+  image ${newsPictureProjection},
+  file ${fileProjection}
 }`;
 
 export const newsPostBySlugQuery = `*[_type == "newsPost" && slug.current == $slug][0] {
@@ -22,5 +23,6 @@ export const newsPostBySlugQuery = `*[_type == "newsPost" && slug.current == $sl
   image ${newsPictureProjection},
   body,
   "gallery": gallery[] ${newsPictureProjection},
+  file ${fileProjection},
   seo { title, description, image ${newsPictureProjection} }
 }`;

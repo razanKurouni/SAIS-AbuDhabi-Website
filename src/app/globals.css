@@ -4090,6 +4090,26 @@ a.contact-info-section__item-text:hover {
   color: #ffffff;
 }
 
+/* A newsletter whose PDF is not in yet: the card is not a link, its title keeps the newsletter titles' blue, and a
+   "Coming Soon" label sits in the See More button's pill, greyed in the site's inactive grey, with no hover effect. */
+.news-listing__section--newsletters .news-listing-card--coming-soon .news-listing-card__body h3 {
+  color: #216b97;
+}
+
+.news-listing-card__button--coming-soon {
+  color: #707174;
+  cursor: default;
+}
+
+.news-listing-card__button--coming-soon .news-listing-card__arrow {
+  background: #707174;
+}
+
+/* Outranks the motion stylesheet's card hover zoom. */
+html .news-listing-card.news-listing-card--coming-soon:hover .news-listing-card__image {
+  transform: none;
+}
+
 .news-post {
   background: #ffffff;
   padding: clamp(54px, 7vw, 92px) 0 clamp(76px, 9vw, 120px);
@@ -4171,6 +4191,19 @@ a.contact-info-section__item-text:hover {
 .news-post__body ul,
 .news-post__body ol {
   margin: 0;
+}
+
+/* A newsletter's "Read the Newsletter" button under the article, as on Dubai. */
+.news-post__file {
+  display: flex;
+  justify-content: center;
+  max-width: 900px;
+  margin: 40px auto 0;
+}
+
+.news-post__file .news-post__file-button {
+  width: auto;
+  padding-left: 20px;
 }
 
 .news-post__body h2,

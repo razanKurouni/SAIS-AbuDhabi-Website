@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import { focalPointStyle } from "@/lib/focal-point";
+import { isComingSoonNewsletter } from "@/lib/newsletter";
 import type { NewsPost } from "@/types/sanity";
 
 type NewsListingSectionProps = {
@@ -26,20 +27,50 @@ function NewsButton({ post, label }: { post: NewsPost; label: string }) {
   );
 }
 
+function NewsCardImage({ post }: { post: NewsPost }) {
+  return post.image?.url ? (
+    <Image
+      src={post.image.url}
+      alt={post.image.alt || post.title || "News image"}
+      fill
+      sizes="(max-width: 767px) 100vw, (max-width: 900px) 47vw, 33vw"
+      className="news-listing-card__image"
+      style={focalPointStyle(post.image)}
+    />
+  ) : null;
+}
+
+/**
+ * A newsletter whose PDF is not in yet: its cover and title, and a "Coming Soon" label in the See More button's pill
+ * (greyed, not a link). Nothing on the card links, as the newsletter has no page yet.
+ */
+function ComingSoonCard({ post }: { post: NewsPost }) {
+  return (
+    <article className="news-listing-card news-listing-card--coming-soon">
+      <div className="news-listing-card__media">
+        <NewsCardImage post={post} />
+      </div>
+      <div className="news-listing-card__body">
+        <h3>{post.title}</h3>
+        {post.excerpt ? <p>{post.excerpt}</p> : null}
+        <span className="news-listing-card__button news-listing-card__button--coming-soon" role="link" aria-disabled="true">
+          <span>Coming Soon</span>
+          <span className="news-listing-card__arrow" aria-hidden="true">
+            <ArrowRight size={16} strokeWidth={3} />
+          </span>
+        </span>
+      </div>
+    </article>
+  );
+}
+
 function NewsCard({ post, buttonLabel }: { post: NewsPost; buttonLabel: string }) {
+  if (isComingSoonNewsletter(post)) return <ComingSoonCard post={post} />;
+
   return (
     <article className="news-listing-card">
       <Link className="news-listing-card__media" href={`/news-events/${post.slug}`} tabIndex={-1}>
-        {post.image?.url ? (
-          <Image
-            src={post.image.url}
-            alt={post.image.alt || post.title || "News image"}
-            fill
-            sizes="(max-width: 767px) 100vw, (max-width: 900px) 47vw, 33vw"
-            className="news-listing-card__image"
-            style={focalPointStyle(post.image)}
-          />
-        ) : null}
+        <NewsCardImage post={post} />
       </Link>
       <div className="news-listing-card__body">
         <h3><Link href={`/news-events/${post.slug}`}>{post.title}</Link></h3>

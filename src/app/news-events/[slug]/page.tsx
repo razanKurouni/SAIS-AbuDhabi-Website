@@ -6,6 +6,7 @@ import { InnerPageNav } from "@/components/sections/inner-page-nav";
 import { RichText } from "@/components/ui/rich-text";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import { focalPointStyle } from "@/lib/focal-point";
+import { isComingSoonNewsletter } from "@/lib/newsletter";
 import { getHomepage, getNewsPostBySlug } from "@/lib/sanity";
 
 type NewsPostPageProps = {
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: NewsPostPageProps): Promise<M
   const { slug } = await params;
   const post = await getNewsPostBySlug(slug);
 
-  if (!post) {
+  if (!post || isComingSoonNewsletter(post)) {
     return {
       title: "News | SAIS - Abu Dhabi",
       robots: { index: false, follow: false },
@@ -73,7 +74,8 @@ export const dynamic = "force-dynamic";
 export default async function NewsPostPage({ params }: NewsPostPageProps) {
   const { slug } = await params;
   const [data, post] = await Promise.all([getHomepage(), getNewsPostBySlug(slug)]);
-  if (!post) notFound();
+  // A newsletter without its PDF has no page yet: its card on News & Events says "Coming Soon".
+  if (!post || isComingSoonNewsletter(post)) notFound();
 
   const publishedDate = post.publishedAt
     ? new Intl.DateTimeFormat("en-AE", { day: "numeric", month: "long", year: "numeric" }).format(new Date(post.publishedAt))
@@ -118,6 +120,24 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
             </div>
           ) : null}
           <RichText blocks={post.body} fallback={post.excerpt} className="news-post__body" />
+          {post.file?.url ? (
+            <p className="news-post__file">
+              <a
+                href={post.file.url}
+                target="_blank"
+                rel="noreferrer"
+                className="calendar-download-section__btn news-post__file-button"
+              >
+                <span>{post.category === "newsletter" ? "Read the Newsletter" : "View PDF"}</span>
+                <span className="calendar-download-section__btn-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            </p>
+          ) : null}
           {gallery.length ? (
             <div className="news-post__gallery">
               {gallery.map((image, index) => (
