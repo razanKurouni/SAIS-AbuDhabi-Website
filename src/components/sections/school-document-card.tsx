@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
+import { policyFileName } from "@/lib/policy-file-name";
 import type { SanityImage, SchoolPolicyDocument } from "@/types/sanity";
 
 type SchoolDocumentCardProps = {
@@ -7,15 +8,19 @@ type SchoolDocumentCardProps = {
   index: number;
   fallbackCover: SanityImage;
   fallbackTitle: string;
-  /* School Reports and School Policies: the download buttons open the file in a new tab instead of downloading in place. */
+  /* School Reports: the download buttons open the file in a new tab instead of downloading in place. */
   openInNewTab?: boolean;
+  /* School Policies: the download buttons save the file straight away under the card's title (as on UAQ and Dubai). */
+  downloadUnderTitle?: boolean;
 };
 
-function getDocumentViewerUrl(documentUrl: string, title: string) {
+const isPdf = (documentUrl: string) => documentUrl.split(/[?#]/)[0].toLowerCase().endsWith(".pdf");
+
+function getDocumentViewerUrl(documentUrl: string, title: string, named = false) {
   const cleanUrl = documentUrl.split(/[?#]/)[0].toLowerCase();
 
   if (cleanUrl.endsWith(".pdf")) {
-    return `/api/policy-viewer?url=${encodeURIComponent(documentUrl)}`;
+    return `/api/policy-viewer?url=${encodeURIComponent(documentUrl)}${named ? `&name=${encodeURIComponent(title)}` : ""}`;
   }
 
   if (/\.(doc|docx|xls|xlsx|ppt|pptx)$/.test(cleanUrl)) {
@@ -25,19 +30,65 @@ function getDocumentViewerUrl(documentUrl: string, title: string) {
   return documentUrl;
 }
 
+/**
+ * A download saved under `name` instead of the file's storage name. A PDF goes through the site's own
+ * viewer route (same origin, so the browser honours the name); other files use Sanity's ?dl=.
+ */
+function getNamedDownload(documentUrl: string, name: string) {
+  const fileName = policyFileName(name, documentUrl);
+  const href = isPdf(documentUrl)
+    ? `/api/policy-viewer?url=${encodeURIComponent(documentUrl)}&name=${encodeURIComponent(name)}&download=1`
+    : `${documentUrl.split(/[?#]/)[0]}?dl=${encodeURIComponent(fileName)}`;
+
+  return { href, download: fileName };
+}
+
+const trailingLanguage = /\s*\(([^()]+)\)\s*$/;
+
+/**
+ * Names for a card with two versions of one document: the card title plus each button's language,
+ * e.g. "Safeguarding Policy (English)" and "Safeguarding Policy (Arabic)", so the two files differ.
+ */
+function versionNames(title: string, firstLabel: string, secondLabel: string) {
+  const firstLanguage = firstLabel.match(trailingLanguage)?.[1]?.trim();
+  const secondLanguage = secondLabel.match(trailingLanguage)?.[1]?.trim();
+  const titleLanguage = title.match(trailingLanguage)?.[1]?.trim().toLowerCase();
+  const base =
+    titleLanguage && [firstLanguage, secondLanguage].some((language) => language?.toLowerCase() === titleLanguage)
+      ? title.replace(trailingLanguage, "")
+      : title;
+  const first = firstLanguage ? `${base} (${firstLanguage})` : title;
+  const second = secondLanguage ? `${base} (${secondLanguage})` : `${base} (2)`;
+
+  return [first, second === first ? `${base} (2)` : second];
+}
+
 /** A document cover with its title and download link (School Policies, School Reports). */
-export function SchoolDocumentCard({ document, index, fallbackCover, fallbackTitle, openInNewTab = false }: SchoolDocumentCardProps) {
+export function SchoolDocumentCard({
+  document,
+  index,
+  fallbackCover,
+  fallbackTitle,
+  openInNewTab = false,
+  downloadUnderTitle = false,
+}: SchoolDocumentCardProps) {
   const cover = document.coverImage || fallbackCover;
   const title = document.title || fallbackTitle;
   const downloadLabel = document.downloadLabel || "Download PDF";
   const documentUrl = document.documentUrl || null;
-  const viewerUrl = documentUrl ? getDocumentViewerUrl(documentUrl, title) : null;
   /* A second version of the same document (e.g. Arabic) gets its own labelled button. */
   const secondUrl = documentUrl ? document.secondDocumentUrl || null : null;
   const secondLabel = document.secondDownloadLabel || "Download PDF";
+  const [firstName, secondName] = secondUrl ? versionNames(title, downloadLabel, secondLabel) : [title, title];
+  /* With downloadUnderTitle the cover's PDF tab is also named after the card, if it is saved from there. */
+  const viewerUrl = documentUrl
+    ? getDocumentViewerUrl(documentUrl, downloadUnderTitle ? firstName : title, downloadUnderTitle)
+    : null;
   const linkProps = openInNewTab
     ? { target: "_blank", rel: "noopener noreferrer" }
     : { download: true };
+  const downloadLink = (url: string, name: string) =>
+    downloadUnderTitle ? getNamedDownload(url, name) : { href: url, ...linkProps };
 
   return (
     <Reveal
@@ -82,15 +133,15 @@ export function SchoolDocumentCard({ document, index, fallbackCover, fallbackTit
 
       {documentUrl && secondUrl ? (
         <div className="school-policy-card__downloads">
-          <a href={documentUrl} {...linkProps} className="school-policy-card__download">
+          <a {...downloadLink(documentUrl, firstName)} className="school-policy-card__download">
             {downloadLabel}
           </a>
-          <a href={secondUrl} {...linkProps} className="school-policy-card__download">
+          <a {...downloadLink(secondUrl, secondName)} className="school-policy-card__download">
             {secondLabel}
           </a>
         </div>
       ) : documentUrl ? (
-        <a href={documentUrl} {...linkProps} className="school-policy-card__download">
+        <a {...downloadLink(documentUrl, firstName)} className="school-policy-card__download">
           {downloadLabel}
         </a>
       ) : (
