@@ -35,8 +35,13 @@ export function CalendarDownloadSection({ section, download = true, icon = "down
   const text = section?.text || fallback.text;
   const buttonLabel = section?.buttonLabel || fallback.buttonLabel;
   const fileUrl = section?.fileUrl || null;
+
+  /* No file in the Studio yet: hide the whole box rather than show a Download button that does nothing.
+     It comes back on its own once a file (or a link) is added to the Calendar Download section. */
+  if (!fileUrl) return null;
+
   const fileName = section?.fileName || "school-calendar";
-  const downloadUrl = fileUrl && download
+  const downloadUrl = download
     ? `${fileUrl}${fileUrl.includes("?") ? "&" : "?"}dl=${encodeURIComponent(fileName)}`
     : fileUrl;
 
@@ -44,27 +49,18 @@ export function CalendarDownloadSection({ section, download = true, icon = "down
     <section className="calendar-download-section">
       <div className="calendar-download-section__inner">
         <p className="calendar-download-section__text">{text}</p>
-        {fileUrl ? (
-          <a
-            href={downloadUrl || undefined}
-            download={download || undefined}
-            target="_blank"
-            rel="noreferrer"
-            className="calendar-download-section__btn"
-          >
-            <span>{buttonLabel}</span>
-            <span className="calendar-download-section__btn-icon" aria-hidden="true">
-              <ButtonIcon icon={icon} />
-            </span>
-          </a>
-        ) : (
-          <span className="calendar-download-section__btn calendar-download-section__btn--disabled" aria-disabled="true">
-            <span>{buttonLabel}</span>
-            <span className="calendar-download-section__btn-icon" aria-hidden="true">
-              <ButtonIcon icon={icon} />
-            </span>
+        <a
+          href={downloadUrl}
+          download={download || undefined}
+          target="_blank"
+          rel="noreferrer"
+          className="calendar-download-section__btn"
+        >
+          <span>{buttonLabel}</span>
+          <span className="calendar-download-section__btn-icon" aria-hidden="true">
+            <ButtonIcon icon={icon} />
           </span>
-        )}
+        </a>
       </div>
     </section>
   );
