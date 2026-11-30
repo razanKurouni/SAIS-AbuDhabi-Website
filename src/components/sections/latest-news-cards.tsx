@@ -38,7 +38,7 @@ export function LatestNewsCards({ posts = [] }: LatestNewsCardsProps) {
                   alt={post.image.alt || post.title}
                   fill
                   quality={82}
-                  sizes="(max-width: 767px) 92vw, (max-width: 1200px) 30vw, 360px"
+                  sizes="(max-width: 767px) 100vw, (max-width: 1120px) 47vw, 33vw"
                   className="latest-news-card__image"
                   style={focalPointStyle(post.image)}
                 />

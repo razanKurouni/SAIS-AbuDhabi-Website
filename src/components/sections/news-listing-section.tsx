@@ -35,7 +35,7 @@ function NewsCard({ post, buttonLabel }: { post: NewsPost; buttonLabel: string }
             src={post.image.url}
             alt={post.image.alt || post.title || "News image"}
             fill
-            sizes="(max-width: 767px) calc(100vw - 32px), 28vw"
+            sizes="(max-width: 767px) 100vw, (max-width: 900px) 47vw, 33vw"
             className="news-listing-card__image"
             style={focalPointStyle(post.image)}
           />
