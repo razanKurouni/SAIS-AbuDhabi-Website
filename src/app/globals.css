@@ -4090,10 +4090,11 @@ a.contact-info-section__item-text:hover {
   color: #ffffff;
 }
 
-/* A newsletter whose PDF is not in yet: the card is not a link, its title keeps the newsletter titles' blue, and a
+/* A newsletter whose PDF is not in yet: the card is not a link, its title keeps the other titles' teal, and a
    "Coming Soon" label sits in the See More button's pill, greyed in the site's inactive grey, with no hover effect. */
-.news-listing__section--newsletters .news-listing-card--coming-soon .news-listing-card__body h3 {
-  color: #216b97;
+.news-listing-card--coming-soon .news-listing-card__body h3,
+.news-listing-featured--coming-soon .news-listing-featured__body h3 {
+  color: #00a5b2;
 }
 
 .news-listing-card__button--coming-soon {
@@ -4106,7 +4107,8 @@ a.contact-info-section__item-text:hover {
 }
 
 /* Outranks the motion stylesheet's card hover zoom. */
-html .news-listing-card.news-listing-card--coming-soon:hover .news-listing-card__image {
+html .news-listing-card.news-listing-card--coming-soon:hover .news-listing-card__image,
+html .news-listing-featured.news-listing-featured--coming-soon:hover .news-listing-featured__image {
   transform: none;
 }
 

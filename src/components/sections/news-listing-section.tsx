@@ -40,6 +40,18 @@ function NewsCardImage({ post }: { post: NewsPost }) {
   ) : null;
 }
 
+/** The "Coming Soon" label in the See More button's pill (greyed, not a link), for a newsletter whose PDF is not in yet. */
+function ComingSoonButton() {
+  return (
+    <span className="news-listing-card__button news-listing-card__button--coming-soon" role="link" aria-disabled="true">
+      <span>Coming Soon</span>
+      <span className="news-listing-card__arrow" aria-hidden="true">
+        <ArrowRight size={16} strokeWidth={3} />
+      </span>
+    </span>
+  );
+}
+
 /**
  * A newsletter whose PDF is not in yet: its cover and title, and a "Coming Soon" label in the See More button's pill
  * (greyed, not a link). Nothing on the card links, as the newsletter has no page yet.
@@ -53,12 +65,42 @@ function ComingSoonCard({ post }: { post: NewsPost }) {
       <div className="news-listing-card__body">
         <h3>{post.title}</h3>
         {post.excerpt ? <p>{post.excerpt}</p> : null}
-        <span className="news-listing-card__button news-listing-card__button--coming-soon" role="link" aria-disabled="true">
-          <span>Coming Soon</span>
-          <span className="news-listing-card__arrow" aria-hidden="true">
-            <ArrowRight size={16} strokeWidth={3} />
-          </span>
-        </span>
+        <ComingSoonButton />
+      </div>
+    </article>
+  );
+}
+
+/**
+ * The section's first post in the original News & Events design: a blue panel with the photo on the left and the teal
+ * title, white summary and See More on the right (the photo above the text on phones). A newsletter whose PDF is not
+ * in yet gets the "Coming Soon" pill and links nowhere, as its card would.
+ */
+function FeaturedPost({ post, buttonLabel }: { post: NewsPost; buttonLabel: string }) {
+  const comingSoon = isComingSoonNewsletter(post);
+  const href = `/news-events/${post.slug}`;
+  const image = post.image?.url ? (
+    <Image
+      src={post.image.url}
+      alt={post.image.alt || post.title || "Featured news"}
+      fill
+      sizes="(max-width: 767px) 100vw, 42vw"
+      className="news-listing-featured__image"
+      style={focalPointStyle(post.image)}
+    />
+  ) : null;
+
+  return (
+    <article className={comingSoon ? "news-listing-featured news-listing-featured--coming-soon" : "news-listing-featured"}>
+      {comingSoon ? (
+        <div className="news-listing-featured__media">{image}</div>
+      ) : (
+        <Link className="news-listing-featured__media" href={href} tabIndex={-1}>{image}</Link>
+      )}
+      <div className="news-listing-featured__body">
+        <h3>{comingSoon ? post.title : <Link href={href}>{post.title}</Link>}</h3>
+        {post.excerpt ? <p>{post.excerpt}</p> : null}
+        {comingSoon ? <ComingSoonButton /> : <NewsButton post={post} label={buttonLabel} />}
       </div>
     </article>
   );
@@ -98,6 +140,8 @@ export function NewsListingSection({
   buttonLabel = "See More",
 }: NewsListingSectionProps) {
   const orderedNews = [...newsPosts.filter((post) => post.featured), ...newsPosts.filter((post) => !post.featured)];
+  const featuredNewsletter = newsletterPosts.find((post) => post.featured) || newsletterPosts[0];
+  const otherNewsletters = newsletterPosts.filter((post) => post !== featuredNewsletter);
 
   return (
     <div className="news-listing">
@@ -110,11 +154,14 @@ export function NewsListingSection({
         </section>
       ) : null}
 
-      {newsletterPosts.length ? (
-        <section className="news-listing__section news-listing__section--newsletters" aria-labelledby="newsletter-listing-heading">
+      {/* Newsletters on white in the original News & Events design: the first one in the featured panel, the rest in
+          the card grid below it. */}
+      {featuredNewsletter ? (
+        <section className="news-listing__section" aria-labelledby="newsletter-listing-heading">
           <SectionReveal className="news-listing__inner">
             <h2 id="newsletter-listing-heading" className="news-listing__heading">{newslettersHeading}</h2>
-            <NewsCardsCollection posts={newsletterPosts} buttonLabel={buttonLabel} />
+            <FeaturedPost post={featuredNewsletter} buttonLabel={buttonLabel} />
+            {otherNewsletters.length ? <NewsCardsCollection posts={otherNewsletters} buttonLabel={buttonLabel} /> : null}
           </SectionReveal>
         </section>
       ) : null}
