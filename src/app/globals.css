@@ -15616,8 +15616,10 @@ a.school-policy-card__cover:hover {
   white-space: pre-line;
 }
 
-/* The Read More button is a white pill; on the grey section it takes the blue outline of the site's other white buttons. */
-.student-achievements-page .achievements-community .cta-link--primary {
+/* The Read More button is a white pill; on the grey section, and on the white intro (its achievements PDF button),
+   it takes the blue outline of the site's other white buttons. */
+.student-achievements-page .achievements-community .cta-link--primary,
+.student-achievements-page .achievements-intro .cta-link--primary {
   border: 1px solid var(--sais-primary);
 }
 

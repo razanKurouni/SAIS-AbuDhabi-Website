@@ -66,6 +66,7 @@ import {
   members,
   metrics,
   mograHubAppBand,
+  pdfButton,
   policies,
   requirementColumns,
   requiredHeading,
@@ -430,9 +431,12 @@ export function adaptStudentLife(page: CmsPage): StudentLifePageData {
 
 export function adaptStudentAchievements(page: CmsPage): StudentAchievementsPageData {
   const s = bySlot(page);
+  const intro = imageText(s.get("excellenceIntro"));
+  /* The intro's one button is Read More, opening the achievements PDF uploaded on the section; none until there is one. */
+  const readMore = pdfButton(s.get("excellenceIntro"));
   return {
     ...base(page),
-    excellenceIntro: imageText(s.get("excellenceIntro")),
+    excellenceIntro: intro && { ...intro, ctas: readMore ? [readMore] : undefined },
     achievements: s.has("achievements") ? achievementCards(s.get("achievements")) : undefined,
   };
 }

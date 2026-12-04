@@ -35,6 +35,17 @@ const ctas = { name: "ctas", title: "Buttons", type: "array", of: [{ type: "cta"
 const cards = { name: "cards", title: "Cards", type: "array", of: [{ type: "card" }] };
 const entries = { name: "entries", title: "Entries", type: "array", of: [{ type: "entry" }] };
 const file = { name: "file", title: "File", type: "file" };
+/*
+ * The PDF an Image & Text section's button opens in a new tab. Only the Student Achievements intro shows this field
+ * (see src/content/slot-fields.ts). It reuses the section-level `file` field name, so it adds no new attribute.
+ */
+const buttonPdf = {
+  ...file,
+  title: "Read More Button – Achievements PDF",
+  description:
+    "Upload the latest achievements PDF here. The Read More button under the intro text opens it in a new tab, and shows on the website only while a PDF is uploaded. When there are new achievements, upload the updated PDF in place of this one.",
+  options: { accept: "application/pdf,.pdf" },
+};
 
 function preview(kindTitle) {
   return {
@@ -51,7 +62,7 @@ export const imageTextSection = {
   name: "imageTextSection",
   title: "Image & Text",
   type: "object",
-  fields: [slot, ...onlyWhenUsedAll([heading, body, image, mobileImage, icon, ctas], "section")],
+  fields: [slot, ...onlyWhenUsedAll([heading, body, image, mobileImage, icon, ctas, buttonPdf], "section")],
   preview: preview("Image & Text"),
 };
 

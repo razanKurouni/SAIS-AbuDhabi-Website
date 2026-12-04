@@ -1815,6 +1815,8 @@ export const SLOT_FIELDS: Record<string, SlotFieldLevels> = {
   },
   "student-achievements-page/excellenceIntro": {
     "section": [
+      "ctas",
+      "file",
       "heading",
       "image"
     ],

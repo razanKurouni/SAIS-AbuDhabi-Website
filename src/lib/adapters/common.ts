@@ -471,6 +471,17 @@ export function download(section?: CmsSection | null): CalendarDownloadSection |
   };
 }
 
+/**
+ * A section's button that opens the PDF uploaded on the section, in a new tab, with the label of the section's first
+ * button (the button's link stays "#", as on the calendar download). Undefined while no PDF is uploaded, so the page
+ * shows no button until there is one.
+ */
+export function pdfButton(section?: CmsSection | null, fallbackLabel = "Read More"): Cta | undefined {
+  const url = section?.file?.url;
+  if (!url) return undefined;
+  return { label: section.ctas?.[0]?.label?.trim() || fallbackLabel, href: url, openInNewTab: true };
+}
+
 export function video(section?: CmsSection | null): CampusVideoSection | undefined {
   if (!section) return undefined;
   return {

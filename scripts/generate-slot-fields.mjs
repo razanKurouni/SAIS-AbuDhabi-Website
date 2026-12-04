@@ -41,6 +41,8 @@ const client = createClient({
 const ALWAYS_SHOWN = {
   "our-campus-page/outdoorSection": { heading: ["description"] },
   "school-reports-page/reports": { card: ["file", "image"] },
+  // The intro's Read More button and the achievements PDF it opens (the button shows once a PDF is uploaded).
+  "student-achievements-page/excellenceIntro": { section: ["ctas", "file"] },
 };
 
 const isObject = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);

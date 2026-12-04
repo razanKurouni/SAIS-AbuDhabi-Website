@@ -18,6 +18,9 @@ import type { ImageTextSection, InnerNavigation, PortableTextBlock, StudentAchie
  * left) and the grey community section (photo right), and the shared tour sections. The achievements are
  * summaries of the student achievements published in News & Events, each linking to its post.
  *
+ * Under the intro text sits a Read More button that opens the school's full, updated achievements PDF in a new tab.
+ * The PDF is uploaded on the intro section in the Studio; the button shows only while one is uploaded.
+ *
  * The fallbacks below hold the same content as the Studio, so the page reads the same if Sanity is unreachable.
  */
 
@@ -220,6 +223,7 @@ export default async function StudentAchievementsPage() {
         className="editorial-split-listed achievements-intro"
         imageSizes="(max-width: 767px) calc(100vw - 32px), 42vw"
         showTitle
+        showCtas
         preserveRichText
       />
 
